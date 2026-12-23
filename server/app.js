@@ -112,7 +112,8 @@ export function createApp({ dbFile, arena: arenaOptions }) {
   server.on('upgrade', (req, socket, head) => {
     const id = db.sessionUser(cookie(req));
     let sameSite = false;
-    try { sameSite = new URL(req.headers.origin).host === req.headers.host; } catch { /* missing or bad origin */ }
+    // Hosting proxies may rewrite Host and pass the public one along. Web pages cannot set either header.
+    try { sameSite = [req.headers.host, req.headers['x-forwarded-host']].includes(new URL(req.headers.origin).host); } catch { /* missing or bad origin */ }
     if (req.url !== '/live' || !sameSite || !id) return socket.end('HTTP/1.1 401 Unauthorized\r\n\r\n');
     wss.handleUpgrade(req, socket, head, (ws) => {
       ws.alive = true;
