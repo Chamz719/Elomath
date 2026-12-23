@@ -82,6 +82,7 @@ input::placeholder { color: #8c97b3; }
 
 /* Waiting and versus */
 .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; padding-block: 40px; }
+.center p { max-width: 52ch; }
 .scan { width: 200px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .scan::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 3px; background: var(--sky); animation: scan 1.4s ease-in-out infinite alternate; }
 @keyframes scan { from { transform: translateX(0); } to { transform: translateX(150%); } }

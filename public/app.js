@@ -57,7 +57,8 @@ function connect() {
   socket.onclose = (e) => {
     if (ws !== socket) return;
     ws = null;
-    if (!me || e.code === 4002) return;
+    if (!me) return;
+    if (e.code === 4002) return accountChanged();
     if (e.code === 4001) {
       if (game && game.phase !== 'over') { game = { phase: 'elsewhere' }; if (location.hash === '#/match') renderMatch(); }
       return;
@@ -69,6 +70,7 @@ function connect() {
 
 function receive(msg) {
   if (msg.type === 'hello') {
+    if (msg.username !== me.username) return accountChanged();
     const wasPlaying = game && ['found', 'live'].includes(game.phase);
     retry = 0;
     if (wasPlaying && !msg.inMatch) {
@@ -106,6 +108,19 @@ function receive(msg) {
     toast(msg.message);
     go('#/home');
   }
+}
+// Tabs in one browser share a login, so another tab can sign out or switch accounts.
+async function accountChanged() {
+  const { data, error } = await api('me');
+  if (error) return toast(error);
+  const old = ws;
+  ws = null;
+  old?.close();
+  me = data;
+  game = null;
+  toast(me ? `This browser is now signed in as ${me.username}.` : 'You were signed out in another tab.');
+  connect();
+  go(me ? '#/home' : '#/');
 }
 async function refreshMe() {
   const { data } = await api('me');
@@ -260,7 +275,7 @@ function renderMatch() {
     screen(h('.center.wrap', null, h('.scan'), h('h1', null, 'Finding an opponent'), ui.wait,
       h('button.ghost', { onclick: () => go('#/home') }, 'Cancel')));
   } else if (phase === 'elsewhere') {
-    screen(h('.center.wrap', null, h('h1', null, 'Elomath is open in another tab'), h('p.dim', null, 'You can only play in one place at a time.'),
+    screen(h('.center.wrap', null, h('h1', null, `${me.username} is open in another tab`), h('p.dim', null, 'Each account can play in one place at a time. To play against yourself, use a private window or another browser and sign in to a different account there.'),
       h('button', { onclick: () => { game = null; connect(); go('#/home'); } }, 'Use this tab')));
   } else if (phase === 'found') {
     const side = (name, rating) => h('.side', null, h('b', null, name), h('span', null, String(rating)));

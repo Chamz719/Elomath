@@ -72,7 +72,8 @@ test('the live connection needs a session and the same origin', async (t) => {
   await assert.rejects(live(cookie, 'https://evil.example'));
   const proxied = { 'x-forwarded-host': 'elomath.example' };
   await assert.rejects(live(cookie, 'https://evil.example', proxied));
-  await live(cookie, 'https://elomath.example', proxied);
+  const ok = await live(cookie, 'https://elomath.example', proxied);
+  assert.equal((await ok.next('hello')).username, 'ann');
 });
 
 test('a full match: alerts, no leaked answers, ratings saved', async (t) => {
