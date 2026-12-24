@@ -137,7 +137,7 @@ function renderTop() {
     busy ? h('span.logo', null, 'soLVLadder') : h('a.logo', { href: me || guest ? '#/home' : '#/' }, 'soLVLadder'),
     ui.online,
     !busy && me && h('button.plain', { onclick: signOut }, 'Sign out'),
-    !busy && !me && guest && h('a', { href: '#/' }, 'Sign in or create an account')));
+    !busy && !me && guest && h('a', { href: '#/' }, 'Sign in')));
 }
 
 async function signOut() {
