@@ -126,7 +126,7 @@ async function refreshMe() {
   const { data } = await api('me');
   if (data && me) { me = data; if (location.hash === '#/home') renderHome(); }
 }
-const onlineText = () => `${plural(online, 'player')} online`;
+const onlineText = () => `${online} online`;
 
 /* ---------- Screens ---------- */
 
