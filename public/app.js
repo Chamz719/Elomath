@@ -40,7 +40,7 @@ async function api(path, body) {
     const data = await res.json();
     return res.ok ? { data } : { error: data.error, field: data.field };
   } catch {
-    return { error: 'Could not reach Elomath. Check your connection and try again.' };
+    return { error: 'Could not reach soLVLadder. Check your connection and try again.' };
   }
 }
 
@@ -134,7 +134,7 @@ function renderTop() {
   const busy = game && ['found', 'live'].includes(game.phase);
   ui.online = me ? h('span.online', null, online ? onlineText() : '') : null;
   $top.replaceChildren(h('.wrap', null,
-    busy ? h('span.logo', null, 'Elomath') : h('a.logo', { href: me || guest ? '#/home' : '#/' }, 'Elomath'),
+    busy ? h('span.logo', null, 'soLVLadder') : h('a.logo', { href: me || guest ? '#/home' : '#/' }, 'soLVLadder'),
     ui.online,
     !busy && me && h('button.plain', { onclick: signOut }, 'Sign out'),
     !busy && !me && guest && h('a', { href: '#/' }, 'Sign in or create an account')));
@@ -347,7 +347,7 @@ function answerForm(submit, draft = '', onDraft = () => {}) {
 function answered({ index, result, wrong }) {
   if (game?.phase !== 'live') return;
   const mine = game.mine[index];
-  if (result === 'unreadable') game.notes[index] = 'That is not a number Elomath can read. It did not use up a try.';
+  if (result === 'unreadable') game.notes[index] = 'That is not a number soLVLadder can read. It did not use up a try.';
   if (result === 'wrong') { mine.wrong = wrong; game.notes[index] = 'Not quite'; game.drafts[index] = ''; }
   if (result === 'correct') {
     mine.solved = true;
@@ -448,7 +448,7 @@ function renderSolo() {
     const form = answerForm((value) => {
       const parsed = parseAnswer(value);
       if (parsed && sameAnswer(parsed, p.answer)) return finish(true);
-      feedback.replaceChildren(h('strong', null, parsed ? 'Not quite' : 'That is not a number Elomath can read'), parsed ? 'Try again, or show the solution.' : 'Try a number like 12, 0.5 or 3/4.');
+      feedback.replaceChildren(h('strong', null, parsed ? 'Not quite' : 'That is not a number soLVLadder can read'), parsed ? 'Try again, or show the solution.' : 'Try a number like 12, 0.5 or 3/4.');
       form.querySelector('input').select();
     });
     const actions = h('.row', null, h('button.plain', { onclick: () => finish(false) }, 'Show the solution'));
