@@ -150,6 +150,7 @@ dialog .row { display: flex; flex-wrap: wrap; gap: 12px; }
   .curve { min-height: 280px; }
 }
 @media (max-width: 520px) {
+  header .wrap { gap: 10px; }
   .modes { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 20px; }
   .mode { min-height: 116px; padding: 20px; }
   .profile .wrap { padding-block: 24px 28px; }

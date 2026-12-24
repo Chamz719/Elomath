@@ -1,4 +1,4 @@
-# Elomath
+# soLVLadder
 
 A competitive math practice app for middle and high school. Two players near the same rating race through 3 to 5 problems, and their ratings move the way they do on chess.com.
 
