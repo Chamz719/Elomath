@@ -16,8 +16,8 @@ async function boot(t, arena = {}) {
   };
   const me = async (cookie) => (await fetch(`http://${host}/api/me`, { headers: { cookie } })).json();
   const register = (username) => post('register', { username, password: 'password1', confirm: 'password1' });
-  const live = (cookie, origin = `http://${host}`) => new Promise((resolve, reject) => {
-    const ws = new WebSocket(`ws://${host}/live`, { headers: { cookie, origin } });
+  const live = (cookie, origin = `http://${host}`, extra = {}) => new Promise((resolve, reject) => {
+    const ws = new WebSocket(`ws://${host}/live`, { headers: { cookie, origin, ...extra } });
     const log = [], waiters = [];
     ws.on('message', (raw) => { log.push(JSON.parse(raw)); waiters.splice(0).forEach((w) => w()); });
     ws.on('open', () => resolve({
@@ -70,6 +70,10 @@ test('the live connection needs a session and the same origin', async (t) => {
   const { cookie } = await register('ann');
   await assert.rejects(live(''));
   await assert.rejects(live(cookie, 'https://evil.example'));
+  const proxied = { 'x-forwarded-host': 'elomath.example' };
+  await assert.rejects(live(cookie, 'https://evil.example', proxied));
+  const ok = await live(cookie, 'https://elomath.example', proxied);
+  assert.equal((await ok.next('hello')).username, 'ann');
 });
 
 test('a full match: alerts, no leaked answers, ratings saved', async (t) => {

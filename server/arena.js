@@ -170,7 +170,7 @@ export function createArena(db, options = {}) {
       });
       const match = matches.get(id);
       if (match) clearTimeout(match.sides.get(id).dropTimer);
-      send(id, { type: 'hello', inMatch: !!match });
+      send(id, { type: 'hello', username: db.player(id).username, inMatch: !!match });
       if (match) sendState(match, id);
       broadcastOnline();
     },
